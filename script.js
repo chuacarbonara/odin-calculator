@@ -40,38 +40,99 @@ clearB.addEventListener("click", () => {
     step = 0;
 });
 
+const add = function(a, b) {
+    result = a + b;
+};
+
+const subtract = function(a, b) {
+    result = a - b;
+};
+
+const multiply = function(a, b) {
+    result = a * b;
+};
+
+const divide = function(a, b) {
+    result = a / b;
+};
+
+const operate = function (a, op, b) {
+    if (op === "+") {
+        add(a, b);
+        screen.textContent = result;
+    } else if (op === "-") {
+        subtract(a, b);
+        screen.textContent = result;
+    } else if (op === "*") {
+        multiply(a, b);
+        screen.textContent = result;
+    } else if (op === "/") {
+        if (b === 0) {
+            screen.textContent = "u cnt do dat!";
+            step = 0;
+            a = undefined;
+            b = undefined;
+            numArr = [];
+            numArr2 = [];
+        } else {
+            divide(a, b);
+            screen.textContent = result;
+        }
+    }
+};
+
 addB.addEventListener("click", () => {
-    op = "+";
-    step = 2;
+    if (step === 1) {
+        op = "+";
+        step = 2;
+    } else if (step === 2) {
+        operate(a, op, b);
+        a = result;
+        op = "+";
+        b = undefined;
+        numArr2 = [];
+    }
 });
 
 subtractB.addEventListener("click", () => {
-    op = "-";
-    step = 2;
+    if (step === 1) {
+        op = "-";
+        step = 2;
+    } else if (step === 2) {
+        operate(a, op, b);
+        a = result;
+        op = "-";
+        b = undefined;
+        numArr2 = [];
+    }
 });
 
 multiplyB.addEventListener("click", () => {
-    op = "*";
-    step = 2;
+    if (step === 1) {
+        op = "*";
+        step = 2;
+    } else if (step === 2) {
+        operate(a, op, b);
+        a = result;
+        op = "*";
+        b = undefined;
+        numArr2 = [];
+    }
 });
 
 divideB.addEventListener("click", () => {
-    op = "/";
-    step = 2;
+    if (step === 1) {
+        op = "/";
+        step = 2;
+    } else if (step === 2) {
+        operate(a, op, b);
+        a = result;
+        op = "/";
+        b = undefined;
+        numArr2 = [];
+    }
 });
 
 equalsB.addEventListener("click", () => {
-    if (op === "+") {
-        result = a + b;
-        screen.textContent = result;
-    } else if (op === "-") {
-        result = a - b;
-        screen.textContent = result;
-    } else if (op === "*") {
-        result = a * b;
-        screen.textContent = result;
-    } else if (op === "/") {
-        result = a / b;
-        screen.textContent = result;
-    }
+    operate(a, op, b);
 });

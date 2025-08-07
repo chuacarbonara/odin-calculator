@@ -134,5 +134,12 @@ divideB.addEventListener("click", () => {
 });
 
 equalsB.addEventListener("click", () => {
-    operate(a, op, b);
+    if (b != 0 || b != undefined || b != NaN) {
+        operate(a, op, b);
+        step = 0;
+        a = undefined;
+        b = undefined;
+        numArr = [];
+        numArr2 = [];
+    }
 });

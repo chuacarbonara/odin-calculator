@@ -30,7 +30,8 @@
     justify-content: space-around;
 }
 
-.btn {
+.btn,
+.numbtn {
     color: rgb(150, 9, 56);
     font-size: 50px;
     height: 100px;
